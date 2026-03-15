@@ -69,71 +69,119 @@ An implementation of various CPU scheduling algorithms in C++. The algorithms in
 - Same as [Feedback](#feedback-fb) but with varying time quantum.
 - Feedback with varying time quantum also uses multiple priority queues and assigns a different time quantum for each priority level, it allows the algorithm to be more efficient by spending more time on higher-priority processes and less time on lower-priority processes.
 
-### Aging
+# 🚀 CPU Scheduling Algorithms Visualizer
 
-- Xinu is an operating system developed at Purdue University. The scheduling invariant in Xinu assumes that at any
-time, the highest priority process eligible for CPU service is executing, with round-robin scheduling for processes of
-equal priority. Under this scheduling policy, the processes with the highest priority will always be executing. As a
-result, all the processes with lower priority will never get CPU time. As a result, starvation is produced in Xinu when
-we have two or more processes eligible for execution that have different priorities. For ease of discussion, we call the
-set of processes in the ready list and the current process as the eligible processes.
+An interactive web-based visualization tool that demonstrates the working of fundamental CPU Scheduling Algorithms used in Operating Systems.
+This project helps students and developers understand how processes are scheduled inside a CPU using graphical simulation and performance metrics.
 
-- To overcome starvation, an aging scheduler may be used. On each rescheduling operation, a timeout for instance, the
-scheduler increases the priority of all the ready processes by a constant number. This avoids starvation as each ready
-process can be passed over by the scheduler only a finite number of times before it has the highest priority.
+---
 
-- Each process has an initial priority that is assigned to it at process creation. Every time the scheduler is called it takes
-the following steps.
-    - The priority of the current process is set to the initial priority assigned to it.
-    - The priorities of all the ready processes (not the current process) are incremented by 1.
-    - The scheduler choses the highest priority process from among all the eligible processes.
+## 📖 Overview
 
-- Note that during each call to the scheduler, the complete ready list has to be traversed.
-## Installation
-1- Clone the repository
+CPU Scheduling is a critical concept in Operating Systems that determines the execution order of processes.
+This project provides a dynamic interface where users can input process details and observe how different scheduling algorithms manage CPU time.
 
-2- Install g++ compiler and make
-```bash
-sudo apt-get install g++ make
+The visual representation makes it easier to compare algorithm efficiency based on parameters such as waiting time, turnaround time, and execution sequence.
+
+---
+
+## ✨ Key Features
+
+✅ Interactive process scheduling simulation
+✅ Visual timeline representation of CPU execution
+✅ Real-time calculation of Waiting Time & Turnaround Time
+✅ Multiple CPU Scheduling Algorithms supported
+✅ Clean and responsive User Interface
+✅ Beginner-friendly educational tool
+
+---
+
+## 🧠 Algorithms Implemented
+
+* First Come First Serve (FCFS)
+* Shortest Job First (SJF)
+* Priority Scheduling
+* Round Robin Scheduling
+
+---
+
+## 🛠️ Tech Stack
+
+* HTML5
+* CSS3
+* JavaScript
+
+---
+
+## 📂 Project Structure
+
 ```
-3- Compile the code using `make` command
+CPU-Scheduling-Algorithms-Visualization
+│
+├── index.html
+├── style.css
+├── script.js
+├── assets/
+│   └── images/
+└── README.md
+```
 
-4- Run the executable file
+---
 
-## Input Format
-- Line 1: "trace" or "stats"
-- Line 2: a comma-separated list telling which CPU scheduling policies to be analyzed/visualized along with
-their parameters, if applicable. Each algorithm is represented by a number as listed in the
-introduction section and as shown in the attached testcases.
-Round Robin and Aging have a parameter specifying the quantum q to be used. Therefore, a policy
-entered as 2-4 means Round Robin with q=4. Also, policy 8-1 means Aging with q=1.
- 1. FCFS (First Come First Serve)
- 2. RR (Round Robin)
- 3. SPN (Shortest Process Next)
- 4. SRT (Shortest Remaining Time)
- 5. HRRN (Highest Response Ratio Next)
- 6. FB-1, (Feedback where all queues have q=1)
- 7. FB-2i, (Feedback where q= 2i)
- 8. Aging
-- Line 3: An integer specifying the last instant to be used in your simulation and to be shown on the timeline.
-- Line 4: An integer specifying the number of processes to be simulated.
-- Line 5: Start of description of processes. Each process is to be described on a separate line. For algorithms 1 through 7, each process is described using a comma-separated list specifying:
+## ▶️ How to Run the Project
 
-    1- String specifying a process name\
-    2- Arrival Time\
-    3- Service Time
+### Method 1 — Direct Run
 
-- **Note:** For Aging algorithm (algorithm 8), each process is described using a comma-separated list specifying:
+1. Download or Clone the repository
 
-    1- String specifying a process name\
-    2- Arrival Time\
-    3- Priority
-- Processes are assumed to be sorted based on the arrival time. If two processes have the same arrival time, then the one with the lower priority is assumed to arrive first.
-> Check the attached [testcases](https://github.com/yousefkotp/CPU-Scheduling-Algorithms/tree/main/testcases) for more details.
+```
+git clone https://github.com/Amanpandey2005/CPU-Scheduling-Algorithms-Visualization.git
+```
 
+2. Open the project folder
 
-## Contributors
+3. Double click **index.html**
 
-- [Yousef Kotp](https://github.com/yousefkotp)
+---
 
-- [Adham Mohammed](https://github.com/adhammohamed1)
+### Method 2 — Using Live Server (Recommended)
+
+1. Open project in VS Code
+2. Install Live Server extension
+3. Right Click → Open with Live Server
+
+---
+
+## 🎯 Objective
+
+The main objective of this project is to simplify Operating System learning by providing an intuitive visualization platform for CPU scheduling techniques.
+
+---
+
+## 📊 Learning Outcomes
+
+* Understanding scheduling strategies
+* Performance comparison of algorithms
+* Process timeline visualization
+* Strengthening Operating System fundamentals
+
+---
+
+## 🚀 Future Enhancements
+
+* Add Gantt Chart Animation
+* Add Preemptive Algorithms
+* Add Performance Graphs
+* Deploy Live Version
+* Improve UI/UX
+
+---
+
+## 👨‍💻 Author
+
+**Aman Pandey**
+
+---
+
+⭐ If you like this project, don't forget to give it a star!
+
